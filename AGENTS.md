@@ -83,3 +83,4 @@ use the editor.
 - Guided curriculum lessons reuse ClassOneLesson and shared quiz helpers; strict Sulafat scope remains limited to recorded Class 1 themes, so new lessons can use device speech without changing Class 1.
 - Curriculum lessons mirror the owner's curriculum document theme by theme; never add a lesson, theme or item group that the document does not list, because the owner approves content only through that document.
 - Derive displayed curriculum totals from LEVELS, so adding an approved class cannot leave stale class or topic counts.
+- Owner's official curriculum lives verbatim in `docs/nanolingo-curriculo-completo.md`; never edit it, only replace with a newer version the owner sends, since lessons are checked against it.
