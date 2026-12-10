@@ -10,6 +10,12 @@
 ## Documento oficial do currículo
 - [x] Guardar no projeto o currículo oficial enviado pelo dono, cópia exata: `docs/nanolingo-curriculo-completo.md`.
 
+## Retoma das pendências recentes
+- [x] Âmbito corrigido pelo dono: finalizar somente aulas 6.1/9.1, banco de palavras, diagnóstico do som e acesso temporário; não repetir Classes 13–15 nesta atualização.
+- [x] Confirmar ajudas das aulas 6.1/9.1, pausa/retoma e banco no livro após recarregar, em telemóvel e computador; toques repetidos não aumentam encontros.
+- [x] Reproduzir a palavra water com gravação real: eventos loadedmetadata → seeked → playing confirmados, sem erros. A falha anterior não se reproduziu; não há causa confirmada nem alteração global do áudio.
+- [x] Conferir e remover o acesso temporário dos dois alunos de teste identificados: o anterior já não existia; removido o acesso criado nesta retoma, com contagem final de zero registos.
+
 ## Currículo v6 — Classes 2 a 12 (aulas ativas; sem publicar)
 - [x] Ler currículo enviado; manter a 1ª Classe intacta e reutilizar o seu formato.
 - [x] Classes 2 e 3: conteúdo e percurso guiado integrados; aulas 2.1 e 3.1 percorridas até à conclusão com voz simulada.
@@ -18,7 +24,7 @@
 - [x] Classes 8–12 escritas e ativadas só com os temas do documento (8: 15 aulas, 9: 15, 10: 18, 11: 12, 12: 14); aulas antigas das Classes 2–10 já não aparecem.
 - [x] Regra do dono: nenhuma aula fora do currículo/documentação; títulos das Classes 2–12 conferidos com o documento.
 - [ ] Faixas de habilidades do documento ainda por construir (precisam de ecrãs novos, não são aulas de voz): leitura e escrita das Classes 8–12, escuta longa da 10ª, mediação, conversa livre com correção e exame do B1.
-- [ ] Palavras de passagem tocáveis nas Classes 4–12 e banco de palavras com contagem de encontros: já existem na aplicação e as regras têm 7 testes a passar (limites por classe, fora da provinha, tipo de ajuda, contagem por contexto/dia, união entre aparelhos). Na aula 4.1 o toque em "water" mostrou significado, pronúncia, pausa e 1 encontro. Por confirmar: a palavra tocada não se ouviu no teste (a gravação não chegou a tocar em 14 s), aulas 6.1 e 9.1, e o banco no livro. Interrompido por falta de créditos.
+- [x] Palavras de passagem tocáveis nas Classes 4–12 e banco com contagem: 8 testes das regras passam, incluindo união do progresso e isolamento entre contas. Aulas 4.1/6.1/9.1 verificadas com tradução/pista visual/contexto, pausa/retoma, toques repetidos e livro após recarregar; gravação real de water reproduzida sem erros. Corrigido o singular “1 encontro”; som anterior não reproduzido, causa não confirmada. Voz/microfone físicos não verificados.
 - [ ] Testar com voz real no telefone; gravações Sulafat das classes novas só quando o dono pedir.
 
 # NanoLingo — expansão da trilha

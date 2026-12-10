@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { mergeProgress } from "@/lib/account";
+import { bookWords } from "@/lib/mentor";
 import { NEW_CLASSES } from "@/lib/lessons";
 import { classOneQuiz } from "@/lib/class-one-lessons";
 import { containsPassage, passageExamples, passageHelp, passageKey, tokens, PASSAGE_CATALOG } from "@/lib/passage/catalog";
@@ -6,7 +8,8 @@ import { encounterPassage, mergePassageBanks, passageBankWords } from "@/lib/pas
 import { DEFAULT } from "@/lib/progress";
 
 const scoped = NEW_CLASSES.filter((spec) => spec.n >= 4 && spec.n <= 12);
-const water = PASSAGE_CATALOG.find((word) => word.en === "water")!;
+const water = PASSAGE_CATALOG.find((word) => word.en === "water");
+if (!water) throw new Error("O catálogo deve conter water");
 
 describe("palavras de passagem (Classes 4 a 12)", () => {
   it("marca até 3 por aula nas Classes 4–7 e até 5 nas Classes 8–12", () => {
@@ -65,5 +68,23 @@ describe("banco de palavras: contagem de encontros", () => {
     const merged = mergePassageBanks(phone, laptop);
     expect(merged["water"]?.encounters).toEqual(["2026-12-10:a", "2026-12-10:b", "2026-12-11:c"]);
     expect(merged["bus"]?.encounters).toHaveLength(1);
+    const synced = mergeProgress({ ...DEFAULT, passageBank: phone }, { passageBank: laptop });
+    expect(synced.passageBank).toEqual(merged);
+    expect(bookWords(synced).filter((word) => word.id === "passage-water")).toHaveLength(1);
+    expect(bookWords(synced).find((word) => word.id === "passage-bus")?.pt).toBe("Machimbombo");
+  });
+
+  it("conserva os encontros ao recarregar, sem os mostrar noutra conta", async () => {
+    vi.resetModules();
+    const accounts = await import("@/lib/local-account");
+    const progress = await import("@/lib/progress");
+    accounts.activateLocalAccount("passage-test-learner-a");
+    progress.replaceProgress(encounterPassage(DEFAULT, water, "4.1:I drink water", "2026-12-10"));
+    accounts.activateLocalAccount("passage-test-learner-b");
+    expect(progress.readProgress().passageBank).toBeUndefined();
+    accounts.activateLocalAccount("passage-test-learner-a");
+    expect(progress.readProgress().passageBank?.["water"]?.encounters).toEqual(["2026-12-10:4.1:I drink water"]);
+    accounts.forgetLocalAccount();
+    localStorage.removeItem(accounts.accountKey("nanolingo:v1", "passage-test-learner-b"));
   });
 });

@@ -25,6 +25,7 @@ export function PassageWords({ topicId, examples, onInspect }: { topicId: string
   }, [topicId, contexts, words, day]);
   if (!found || found.classN < 4 || found.classN > 12 || !contexts.length) return null;
   const help = passageHelp(found.classN);
+  const encounters = selected ? progress.passageBank?.[passageKey(selected.en)]?.encounters.length ?? 0 : 0;
   const inspect = (word: PassageWord) => { onInspect(); setSelected(word); speak(word.en, { lang: "en-US" }); };
   return <section className="mx-2 mt-3 rounded-2xl border border-primary/30 bg-card p-3" aria-label="Palavras de passagem">
     <h3 className="font-display text-base font-bold">Palavras de passagem</h3>
@@ -33,15 +34,15 @@ export function PassageWords({ topicId, examples, onInspect }: { topicId: string
       {contexts.map((context) => <p key={context} className="text-sm leading-8">
         {context.split(/(\b[a-zA-Z]+(?:['’-][a-zA-Z]+)*\b)/g).map((token, index) => {
           const word = words.find((item) => passageKey(item.en) === passageKey(token));
-          return word ? <button key={index} type="button" className="rounded px-1 font-bold text-primary underline decoration-dotted underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary" aria-label={`Ouvir e explicar ${word.en}`} onClick={() => inspect(word)}>{token}</button> : token;
+          return word ? <Button key={index} type="button" variant="link" className="h-auto px-1 py-0 font-bold text-primary underline decoration-dotted underline-offset-4" aria-label={`Ouvir e explicar ${word.en}`} onClick={() => inspect(word)}>{token}</Button> : token;
         })}
       </p>)}
     </div>
-    {help !== "context" && <div className="mt-2 flex flex-wrap gap-2">{words.filter((word) => contexts.some((text) => containsPassage(text, word.en))).map((word) => <button type="button" key={word.en} onClick={() => inspect(word)} aria-label={`Pista para ${word.en}`} className="rounded-xl bg-secondary px-3 py-2 text-sm"><span aria-hidden="true">{word.icon} </span>{word.en}{help === "translation" ? ` — ${word.pt}` : ""}</button>)}</div>}
+    {help !== "context" && <div className="mt-2 flex flex-wrap gap-2">{words.filter((word) => contexts.some((text) => containsPassage(text, word.en))).map((word) => <Button type="button" variant="secondary" key={word.en} onClick={() => inspect(word)} aria-label={`Pista para ${word.en}`} className="h-auto whitespace-normal px-3 py-2 text-sm"><span aria-hidden="true">{word.icon} </span>{word.en}{help === "translation" ? ` — ${word.pt}` : ""}</Button>)}</div>}
     {selected && <div className="mt-3 rounded-xl bg-secondary p-3" aria-live="polite">
       <div className="flex items-center justify-between gap-2"><p className="font-bold">{selected.icon} {selected.en} — {selected.pt}</p><Button variant="ghost" size="icon" aria-label={`Ouvir ${selected.en}`} onClick={() => inspect(selected)}><Volume2 className="h-4 w-4" /></Button></div>
       <p className="text-xs text-primary">🇺🇸 {pronunciationGuide(selected.en)}</p>
-      <p className="mt-2 text-xs">Guardada no Meu banco de palavras · {progress.passageBank?.[passageKey(selected.en)]?.encounters.length ?? 0} encontros. Cerca de 10 encontros ajudam a lembrar.</p>
+      <p className="mt-2 text-xs">Guardada no Meu banco de palavras · {encounters} {encounters === 1 ? "encontro" : "encontros"}. Cerca de 10 encontros ajudam a lembrar.</p>
       <p className="mt-1 text-xs text-muted-foreground">A explicação fica em pausa. Usa “Continuar explicação” para voltar a ouvir este trecho.</p>
     </div>}
   </section>;

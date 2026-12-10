@@ -100,10 +100,12 @@ export function Mentor({ welcome = false, message, celebrating = false, crop = "
           {Object.keys(p.passageBank ?? {}).length > 0 && <div className="mb-3 rounded-xl bg-secondary p-3"><h2 className="font-bold">Meu banco de palavras</h2><p className="text-xs text-muted-foreground">Palavras de passagem guardadas na tua conta. Os encontros contam contextos diferentes por dia, não toques repetidos. Cerca de 10 encontros ajudam a lembrar.</p><Link to="/revisao" className="mt-2 inline-block text-sm font-bold text-primary" onClick={() => setOpen(false)}>Rever palavras</Link></div>}
           <label className="mb-4 flex items-center gap-2 rounded-md border border-input bg-card px-3 py-2"><Search className="h-4 w-4 shrink-0 text-muted-foreground" /><input aria-label="Procurar no livro" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Procurar uma expressão…" className="w-full min-w-0 bg-transparent outline-hidden" /></label>
           <div className="divide-y divide-border">
-            {filtered.map((w) => <div key={w.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-3">
-              <div className="min-w-0"><p className="break-words font-bold">{w.en}</p><p className="text-sm text-muted-foreground">{ptOf(w, p.locale)}</p><p className="text-xs text-primary">{pronunciationGuide(w.en)}</p>{w.id.startsWith("passage-") && <p className="text-xs font-semibold">{p.passageBank?.[passageKey(w.en)]?.encounters.length ?? 0} encontros · palavra de passagem</p>}</div>
+            {filtered.map((w) => {
+              const encounters = p.passageBank?.[passageKey(w.en)]?.encounters.length ?? 0;
+              return <div key={w.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-3">
+              <div className="min-w-0"><p className="break-words font-bold">{w.en}</p><p className="text-sm text-muted-foreground">{ptOf(w, p.locale)}</p><p className="text-xs text-primary">{pronunciationGuide(w.en)}</p>{w.id.startsWith("passage-") && <p className="text-xs font-semibold">{encounters} {encounters === 1 ? "encontro" : "encontros"} · palavra de passagem</p>}</div>
               <div className="flex shrink-0 gap-1"><Button variant="ghost" size="icon" title={`Ouvir ${w.en}`} aria-label={`Ouvir ${w.en}`} onClick={() => speak(w.en)}><Volume2 /></Button><Button variant="ghost" size="icon" title={`Ouvir ${w.en} devagar`} aria-label={`Ouvir ${w.en} devagar`} onClick={() => speak(w.en, { slow: true })}><Snail /></Button></div>
-            </div>)}
+            </div>; })}
           </div>
           {!filtered.length && <p className="py-5 text-center text-sm text-muted-foreground">Nenhuma expressão encontrada.</p>}
         </>}
