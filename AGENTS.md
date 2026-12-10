@@ -81,7 +81,7 @@ use the editor.
 - Defense sessions use the shared Live relay/hook and server-claimed one-use tickets; private attempt writes and retry/closure checks stay on the server to prevent paid replays or forged AI scores.
 
 - Curriculum v6 authoring lives in `src/lib/lessons`; only `NEW_CLASSES` entries replace legacy classes, so unreviewed drafts cannot silently change the learner path.
-- Guided curriculum lessons reuse ClassOneLesson and shared quiz helpers; strict Sulafat scope remains limited to recorded Class 1 themes, so new lessons can use device speech without changing Class 1.
+- Export Sulafat plans from shared lesson helpers; activate new packs only with complete coverage, preserving Class 1 and speech outside the approved range.
 - Curriculum lessons mirror the owner's curriculum document theme by theme; never add a lesson, theme or item group that the document does not list, because the owner approves content only through that document.
 - Derive displayed curriculum totals from LEVELS, so adding an approved class cannot leave stale class or topic counts.
 - Owner's official curriculum lives verbatim in `docs/nanolingo-curriculo-completo.md`; never edit it, only replace with a newer version the owner sends, since lessons are checked against it.

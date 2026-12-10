@@ -1,0 +1,706 @@
+{
+  "measuredBatches": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "31"
+  ],
+  "unmeasuredCompletedBatches": [
+    "17",
+    "18",
+    "19"
+  ],
+  "flagged": [
+    {
+      "batch": "02",
+      "id": "sulafat-c2-c7-00197",
+      "text": "Vocês",
+      "ratio": 0
+    },
+    {
+      "batch": "06",
+      "id": "sulafat-c2-c7-00636",
+      "text": "B, E, D.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "07",
+      "id": "sulafat-c2-c7-00674",
+      "text": "Ípsilon",
+      "ratio": 0.0
+    },
+    {
+      "batch": "07",
+      "id": "sulafat-c2-c7-00703",
+      "text": "Esse",
+      "ratio": 0.0
+    },
+    {
+      "batch": "07",
+      "id": "sulafat-c2-c7-00730",
+      "text": "Dáblio",
+      "ratio": 0.0
+    },
+    {
+      "batch": "07",
+      "id": "sulafat-c2-c7-00731",
+      "text": "Erre",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00736",
+      "text": "One significa Um, uma. One é um ou uma.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00737",
+      "text": "One soa uân, com um u rápido no início.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00738",
+      "text": "Two significa Dois, duas. Two é dois. Soa igual a too, também.",
+      "ratio": 0.5
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00740",
+      "text": "Three significa Três. Three é três.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00743",
+      "text": "Four significa Quatro. Four é quatro.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00745",
+      "text": "Five significa Cinco. Five é cinco.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00746",
+      "text": "Five termina com um v vibrado: FÁIV.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00748",
+      "text": "Six significa Seis. Six é seis.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00763",
+      "text": "Seven significa Sete. Seven é sete.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00765",
+      "text": "Eight significa Oito. Eight é oito. O gh não se pronuncia: êit.",
+      "ratio": 0.5833
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00766",
+      "text": "Eight soa êit: o gh é mudo.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00768",
+      "text": "Nine significa Nove. Nine é nove.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00770",
+      "text": "Ten significa Dez. Ten é dez.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00772",
+      "text": "Eleven significa Onze. Eleven é onze.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00773",
+      "text": "Eleven tem a força no meio: i-LÉ-vân.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00775",
+      "text": "Twelve significa Doze. Twelve é doze.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00780",
+      "text": "Doze livros.",
+      "ratio": 0.5
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00781",
+      "text": "Sete",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00782",
+      "text": "Oito",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00783",
+      "text": "Nove",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00784",
+      "text": "Dez",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00785",
+      "text": "Onze",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00786",
+      "text": "Doze",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00791",
+      "text": "Thirteen significa Treze. Thirteen é treze. Atenção: thirty, trinta, tem a força no início.",
+      "ratio": 0.5714
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00792",
+      "text": "Diz thir-TÍIN, com a força no fim. Thirty é THIR-ty.",
+      "ratio": 0.7
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00794",
+      "text": "Fourteen significa Catorze. Fourteen é catorze: four mais teen.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00795",
+      "text": "for-TÍIN, com a força no teen.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00797",
+      "text": "Fifteen significa Quinze. Fifteen é quinze. Five muda para fif.",
+      "ratio": 0.4
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00798",
+      "text": "fif-TÍIN.",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00800",
+      "text": "Sixteen significa Dezasseis. Sixteen é dezasseis: six mais teen.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00801",
+      "text": "siks-TÍIN.",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00803",
+      "text": "Treze ou trinta?",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00817",
+      "text": "êi-TÍIN.",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00819",
+      "text": "Nineteen significa Dezanove. Nineteen é dezanove.",
+      "ratio": 0.3333
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00821",
+      "text": "Twenty significa Vinte. Twenty é vinte. No inglês americano o t do meio quase desaparece: tuéni.",
+      "ratio": 0.6875
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00822",
+      "text": "Twenty soa muitas vezes TUÉ-ni.",
+      "ratio": 0.6
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00826",
+      "text": "Vinte caixas.",
+      "ratio": 0.5
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00827",
+      "text": "Dezassete",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00828",
+      "text": "Dezoito",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00829",
+      "text": "Dezanove",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00830",
+      "text": "Vinte",
+      "ratio": 0.0
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00851",
+      "text": "Tenho vinte anos.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "08",
+      "id": "sulafat-c2-c7-00852",
+      "text": "Years soa iírz. Liga tudo: ái-âm-TUÉ-ni-iírz-ÔULD.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "10",
+      "id": "sulafat-c2-c7-01048",
+      "text": "Is there a hospital near here? significa Há um hospital perto daqui?. Is there… near here? pergunta se há um lugar perto.",
+      "ratio": 0.5
+    },
+    {
+      "batch": "11",
+      "id": "sulafat-c2-c7-01107",
+      "text": "Does soa DÂZ. Liga ao he: dâz-hí.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "11",
+      "id": "sulafat-c2-c7-01124",
+      "text": "Yes, I do significa Sim. Respondes sim a uma pergunta com do you.",
+      "ratio": 0
+    },
+    {
+      "batch": "12",
+      "id": "sulafat-c2-c7-01175",
+      "text": "Tema 21. Palavras de pergunta (2): why, how, which. Mais três palavras de pergunta: porquê, como e qual.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "12",
+      "id": "sulafat-c2-c7-01177",
+      "text": "Why significa Porquê, por que. Why pergunta a razão.",
+      "ratio": 0.2222
+    },
+    {
+      "batch": "12",
+      "id": "sulafat-c2-c7-01179",
+      "text": "Porque estás aqui?",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "12",
+      "id": "sulafat-c2-c7-01180",
+      "text": "Why soa UÁI.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "13",
+      "id": "sulafat-c2-c7-01304",
+      "text": "Eat significa Comer. Eat quer dizer comer.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "13",
+      "id": "sulafat-c2-c7-01310",
+      "text": "Study significa Estudar. Study quer dizer estudar.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "13",
+      "id": "sulafat-c2-c7-01357",
+      "text": "Buy significa Comprar. Buy quer dizer comprar.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "13",
+      "id": "sulafat-c2-c7-01359",
+      "text": "Pay significa Pagar. Pay quer dizer pagar.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01517",
+      "text": "Twenty significa Vinte. Twenty quer dizer vinte.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01519",
+      "text": "Thirty significa Trinta. Thirty quer dizer trinta.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01521",
+      "text": "Forty significa Quarenta. Forty quer dizer quarenta.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01523",
+      "text": "Fifty significa Cinquenta. Fifty quer dizer cinquenta.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01528",
+      "text": "Trinta",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01529",
+      "text": "Quarenta",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01530",
+      "text": "Cinquenta",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01533",
+      "text": "Sixty significa Sessenta. Sixty quer dizer sessenta.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01535",
+      "text": "Seventy significa Setenta. Seventy quer dizer setenta.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01537",
+      "text": "Eighty significa Oitenta. Eighty quer dizer oitenta.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01539",
+      "text": "Ninety significa Noventa. Ninety quer dizer noventa.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01541",
+      "text": "Há sessenta casas",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01551",
+      "text": "Twenty-one significa Vinte e um. Twenty mais one; escreve-se com hífen.",
+      "ratio": 0.4545
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01553",
+      "text": "Thirty-five significa Trinta e cinco. Thirty mais five.",
+      "ratio": 0.25
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01555",
+      "text": "Forty-two significa Quarenta e dois. Forty sem u, mais two.",
+      "ratio": 0.3
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01557",
+      "text": "Ninety-nine significa Noventa e nove. Ninety mais nine.",
+      "ratio": 0.25
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01559",
+      "text": "Ela tem vinte e um anos",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01561",
+      "text": "Eu tenho trinta e cinco livros",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01562",
+      "text": "Vinte e um",
+      "ratio": 0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01563",
+      "text": "Trinta e cinco",
+      "ratio": 0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01564",
+      "text": "Quarenta e dois",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01565",
+      "text": "Noventa e nove",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01566",
+      "text": "Tema 14. Hundred: centenas. Hundred é cem. O inglês americano costuma omitir and nas centenas: one hundred one. Com and também existe.",
+      "ratio": 0.7273
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01568",
+      "text": "One hundred significa Cem. Uma centena. Hundred não ganha s depois de um número.",
+      "ratio": 0.7143
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01570",
+      "text": "Two hundred significa Duzentos. Two hundred, nunca two hundreds.",
+      "ratio": 0.2222
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01572",
+      "text": "One hundred one significa Cento e um. Forma americana comum, sem and.",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01574",
+      "text": "One hundred fifty significa Cento e cinquenta. One hundred mais fifty.",
+      "ratio": 0.1818
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01576",
+      "text": "São cento e cinquenta meticais",
+      "ratio": 0.4
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01578",
+      "text": "Há duzentos livros",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01579",
+      "text": "Cem",
+      "ratio": 0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01580",
+      "text": "Duzentos",
+      "ratio": 0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01581",
+      "text": "Cento e um",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01582",
+      "text": "Cento e cinquenta",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01585",
+      "text": "One thousand significa Mil. 1,000: one thousand.",
+      "ratio": 0.2857
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01587",
+      "text": "Two thousand significa Dois mil. 2,000: two thousand. Sem s.",
+      "ratio": 0.4
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01589",
+      "text": "Ten thousand significa Dez mil. 10,000: ten thousand.",
+      "ratio": 0.25
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01591",
+      "text": "Two point five significa Dois vírgula cinco. 2.5: o decimal usa point, ponto.",
+      "ratio": 0.5385
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01593",
+      "text": "São dois mil meticais",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01595",
+      "text": "Mil e quinhentos",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01597",
+      "text": "Dois mil",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01598",
+      "text": "Dez mil",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01599",
+      "text": "Dois vírgula cinco",
+      "ratio": 0.0
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01602",
+      "text": "One million significa Um milhão. 1,000,000.",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01606",
+      "text": "One billion significa Mil milhões. No Brasil: um bilhão. Não é o bilião de Moçambique, que é mil vezes maior.",
+      "ratio": 0.7
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01610",
+      "text": "Dois mil milhões",
+      "ratio": 0.6667
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01611",
+      "text": "Um milhão",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01612",
+      "text": "Dois milhões",
+      "ratio": 0.5
+    },
+    {
+      "batch": "15",
+      "id": "sulafat-c2-c7-01613",
+      "text": "Mil milhões",
+      "ratio": 0.5
+    },
+    {
+      "batch": "16",
+      "id": "sulafat-c2-c7-01667",
+      "text": "Onion significa Cebola. Onion quer dizer cebola.",
+      "ratio": 0.4286
+    },
+    {
+      "batch": "16",
+      "id": "sulafat-c2-c7-01686",
+      "text": "It's one hundred fifty meticais significa Custa cento e cinquenta meticais. Responde com o preço.",
+      "ratio": 0.6
+    },
+    {
+      "batch": "16",
+      "id": "sulafat-c2-c7-01698",
+      "text": "Custa cento e cinquenta meticais",
+      "ratio": 0.4
+    },
+    {
+      "batch": "16",
+      "id": "sulafat-c2-c7-01708",
+      "text": "On Sunday, I cook significa No domingo, eu cozinho. On antes do dia.",
+      "ratio": 0.6923
+    },
+    {
+      "batch": "16",
+      "id": "sulafat-c2-c7-01710",
+      "text": "I usually eat rice and fish significa Eu normalmente como arroz e peixe. Usually antes do verbo.",
+      "ratio": 0.5882
+    }
+  ]
+}

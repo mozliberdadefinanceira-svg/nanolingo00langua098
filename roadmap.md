@@ -1,3 +1,11 @@
+## Voz Sulafat — Classes 2 a 7 (pedido atual)
+- [ ] Gerar apenas as gravações Sulafat das Classes 2–7, reutilizando falas já gravadas da 1ª Classe; não alterar as Classes 8–24.
+  - Custo de aproximadamente 14 créditos autorizado; 20/37 lotes gerados e guardados (01–19 e 31), 100,8 minutos, todos reproduzidos no navegador. Geração interrompida por saldo esgotado; faltam 20–30 e 32–37. Levantamento de 148 aulas/3.447 falas e retoma em `docs/validation/sulafat-classes-two-seven.md`; não voltar a gerar lotes existentes.
+- [ ] Integrar os áudios no ensino, prática, exercícios, provinha e palavras de passagem; conservar o currículo e a 1ª Classe.
+- [ ] Verificar cobertura, reprodução e conservação offline antes de marcar o pacote como concluído.
+  - [x] Vinte ficheiros reproduzidos online e por Blob local sem internet; três testes do levantamento passam. Isto verifica os ficheiros, não as aulas ainda sem integração.
+  - [ ] Rever 113 diferenças sinalizadas em 17 lotes medidos e medir os lotes 17–19 já gravados; detalhes e medições guardados em `docs/validation/sulafat-classes-two-seven-review.json`. Não são 113 erros confirmados da gravação.
+
 ## Próximas tarefas do dono — após B1/B2, nesta ordem
 - [x] Executar testes das habilidades 8–24: 27 testes novos passam; 83 ecrãs abrem sem erros; leitura, escrita/mediação/conversa com IA real, rascunho após recarga e temporizador/limite de 800 palavras do projeto verificados.
 - [x] Transcrever e comparar os 313 ficheiros Sulafat restantes, sem áudio novo: 300 correspondências ≥85%, 13 diferenças sinalizadas em docs/validation/sulafat-class-one.md.
