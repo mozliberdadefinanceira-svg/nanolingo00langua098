@@ -239,12 +239,13 @@
 - [ ] Importar alunos/progresso antigos se forem exportados.
 
 ## Áudio gravado e aulas sem dados móveis
+- [x] Atualização pedida pelo dono: Francisca nas 15 orientações e pacote offline preparado, sem novas gravações Sulafat; aluno autenticado confirmou os 329 ficheiros da 1ª Classe e dez novos áudios no cache, com Francisca reproduzida por Blob local sem internet. 61 testes passaram, um teste legado já suspenso; publicação/teste físico seguem separados abaixo.
 - [x] Remover voz sintética e gravar abertura, transição, bandeiras e feedback; velocidades lentas usam áudio real com tom preservado.
 - [x] Remover gravação/auto-confirmação offline obrigatória, preservando reconhecimento local quando disponível e teclado quando não existe.
 - [x] Descarregar e conservar as 42 coleções (~216 MB) após cadastro/login, com retoma online; preparar página da primeira aula e mascote antes de abrir.
 - [x] Manter guia legível em todas as etapas/exercícios com dicionário fonético para as dez classes.
 - [x] Microfone manual por padrão, alternância automática; conta temporária abriu primeira aula só depois de desligar a rede, ouviu áudios locais a 0,6/0,78/1×, respondeu e avançou com reconhecimento simulado, sem síntese.
-- [ ] Gravar 15 orientações adicionais (jogos, modo sem microfone, aquecimento, objetos e cápsulas): geração recusada por créditos insuficientes; textos continuam visíveis sem síntese. Lista em `src/lib/pending-audio-prompts.json`.
+- [x] As 15 orientações adicionais usam Francisca (jogos, modo sem microfone, aquecimento, objetos e cápsulas): regravadas as dez que usavam Ava, conservadas cinco gravações Francisca aprovadas; textos de `src/lib/pending-audio-prompts.json` intactos, duas etiquetas de português e tempos reais de palavras.
 - [ ] Verificar reconhecimento/qualidade auditiva em telefone físico e reabertura offline na versão publicada: ambiente disponível é pré-visualização sem worker, microfone de teste simulado.
 
 ## Origens dos anúncios e parceiros
@@ -258,7 +259,8 @@
 - [x] Ensinar uso, comparações e conversas de todas as expressões; incluir o artigo "a" no tema Objetos e manter singular/uma ocorrência por cartão.
 - [x] Exigir aprovação para abrir o próximo tema, recuperar apenas os erros e agendar revisão curta noutro dia.
 - [x] Validar 512 testes, recuperação completa e primeira aula/revisão no navegador móvel.
-- [ ] Concluir e publicar o pacote offline das novas narrações; interrompido com os créditos do workspace esgotados.
+- [x] Preparar o pacote offline das novas narrações: 512 trechos da 1ª Classe em 329 ficheiros deste projeto; download prioritário antes das coleções antigas, com retoma e reprodução local; testes de catálogo, downloads e geração do worker passaram.
+- [ ] Publicar e verificar a reabertura offline no telefone instalado: depende de publicação e aparelho físico; a pré-visualização não regista o worker.
 
 ## Estúdio visual dos 10 temas da 1ª Classe
 - [x] Aplicar a legenda profissional palavra a palavra, com destaques, posições por cena e botão ligar/desligar.

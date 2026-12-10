@@ -1,10 +1,12 @@
 import pack from './voice-pack.json';
 import greetingsPack from './voice-pack-greetings.json';
+import franciscaPack from './voice-pack-francisca.json';
 import { assetUrl } from './asset-url';
 import { audioKey, type AudioKeyPart } from './audio-key';
 export type WordTiming = { text: string; start: number; end: number };
 export type VoiceRecording = { key: string; url: string; start: number; end: number; words: WordTiming[]; voice: string; rate: string };
-const recordings = pack as VoiceRecording[];
+// Pending guidance is independent of the Class 1 teaching voice and overrides only exact instructions.
+const recordings = [...pack, ...franciscaPack] as VoiceRecording[];
 export const VOICE_AUDIO: Record<string, VoiceRecording> = Object.fromEntries(recordings.map(row => [row.key, { ...row, url: assetUrl(row.url) }]));
 const normalizedKey = (parts: AudioKeyPart[]) => audioKey(parts.map(part => ({...part, text: part.text.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?:;]+/g,'').trim()})));
 const aliases = new Map<string, VoiceRecording>();
@@ -35,7 +37,12 @@ export const voiceClip = (parts: AudioKeyPart[]) => {
  if (scoped) return scoped.exact[audioKey(parts)] ?? scoped.loose.get(normalizedKey(parts));
  return VOICE_AUDIO[audioKey(parts)] ?? aliases.get(normalizedKey(parts));
 };
-export const voiceAudioUrls = () => [...new Set([...Object.values(VOICE_AUDIO), ...Object.values(SCOPES.greetings.exact)].map(row => row.url))];
+// Prepare the active first-class narrations and guidance before downloading legacy collections.
+export const voiceAudioUrls = () => [...new Set([
+ ...Object.values(SCOPES.greetings.exact).map(row => row.url),
+ ...franciscaPack.map(row => assetUrl(row.url)),
+ ...Object.values(VOICE_AUDIO).map(row => row.url),
+])];
 /** Match display tokens to the provider's real word boundaries, including contractions and punctuation. */
 export function alignDisplayWords(text: string, timings: WordTiming[]): WordTiming[] {
  const clean = (value:string) => value.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
