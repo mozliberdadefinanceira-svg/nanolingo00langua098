@@ -1,5 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getCertificationGates } from "@/lib/level-exam.functions";
+import { localAccountId, accountKey } from "@/lib/local-account";
+import { LEVEL_EXAMS, isExamLevel } from "@/lib/level-exam";
 import { RotateCcw, X } from "lucide-react";
 import { Celebrate } from "@/components/Celebrate";
 import { sfx } from "@/lib/speech";
@@ -44,6 +49,24 @@ export const Route = createFileRoute("/_authenticated/licao/$id")({
 function Lesson() {
   const { id } = Route.useParams();
   const p = useProgress();
+  const classNumber = Number(id.split(".")[0]);
+  const boundary = classNumber === 13 || classNumber === 17 ? classNumber - 1 : null;
+  const readGates = useServerFn(getCertificationGates);
+  const gate = useQuery({
+    queryKey: ["certification-gates", localAccountId()],
+    enabled: boundary !== null,
+    networkMode: "always",
+    queryFn: async () => {
+      const key = accountKey("nanolingo:certification-gates", localAccountId());
+      if (!navigator.onLine) {
+        const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+        return Array.isArray(saved) ? saved.filter((n): n is number => n === 12 || n === 16) : [];
+      }
+      const approved = await readGates();
+      localStorage.setItem(key, JSON.stringify(approved));
+      return approved;
+    },
+  });
   const nav = useNavigate();
   const topic = topicById(id);
   const [steps] = useState(() =>
@@ -78,6 +101,13 @@ function Lesson() {
     return (
       <Shell>
         <p role="alert">{access.error.message}</p>
+      </Shell>
+    );
+  if (!access.data?.isAdmin && boundary !== null && !gate.data?.includes(boundary))
+    return (
+      <Shell>
+        <p>{gate.isPending ? "A verificar a defesa…" : `Aprova a defesa do ${isExamLevel(boundary) ? LEVEL_EXAMS[boundary].label : "nível anterior"} para abrir esta classe.`}</p>
+        {!gate.isPending && <Link to="/exame/$level" params={{ level: String(boundary) }} className="font-bold text-primary">Ir ao exame →</Link>}
       </Shell>
     );
   const need = requiredPlan(id, p.profile?.level);

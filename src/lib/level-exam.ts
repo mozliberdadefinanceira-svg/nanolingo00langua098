@@ -32,7 +32,8 @@ export const requiredDefense = (classNumber: number): number | null =>
 
 export type ExamAttempt = {
   part: ExamPart;
-  score: number;
+  /** A failed correction has no grade, but its paid call remains counted. */
+  score: number | null;
   feedback: string;
   topics: string[];
   createdAt: string;
@@ -77,7 +78,7 @@ export function examPassed(best: Partial<Record<ExamPart, number | null>>) {
 export function examSummary(attempts: readonly ExamAttempt[], now = Date.now()): ExamSummary {
   const best = {} as Record<ExamPart, number | null>;
   for (const part of EXAM_PARTS) {
-    const scores = attempts.filter((a) => a.part === part).map((a) => a.score);
+    const scores = attempts.filter((a) => a.part === part).flatMap((a) => a.score === null ? [] : [a.score]);
     best[part] = scores.length ? Math.max(...scores) : null;
   }
   const passed = examPassed(best);
@@ -108,7 +109,7 @@ export function examSummary(attempts: readonly ExamAttempt[], now = Date.now()):
   }
   const scores = EXAM_PARTS.map((part) => best[part]);
   const overall = scores.every((s): s is number => s !== null)
-    ? Math.round(averageScore(scores))
+    ? averageScore(scores)
     : null;
   return { parts, overall, passed };
 }

@@ -67,6 +67,14 @@ describe("reprovação", () => {
     expect(summary.parts.listening.open).toBe(true);
     expect(summary.parts.mediation.open).toBe(false);
   });
+  it("uma correção sem nota conta no limite pago e espera duas horas", () => {
+    const broken = { ...attempt("writing", 0, 1), score: null };
+    const summary = examSummary([broken], NOW);
+    expect(summary.parts.writing.best).toBeNull();
+    expect(summary.parts.writing.attemptsLeft).toBe(2);
+    expect(summary.parts.writing.open).toBe(false);
+    expect(summary.parts.writing.retryAt).toBe(new Date(NOW + HOUR).toISOString());
+  });
   it("fecha todas as partes quando o exame está aprovado", () => {
     const summary = examSummary(
       [attempt("listening", 90, 5), attempt("reading", 80, 5), attempt("writing", 85, 5), attempt("mediation", 90, 5)],

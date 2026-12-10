@@ -78,6 +78,20 @@
       "when": 1796931268535,
       "tag": "0010_level_exams_b1_b2_certificates",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796935065942,
+      "tag": "0011_level_exam_result_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796935677265,
+      "tag": "0012_count_level_defense_paid_starts",
+      "breakpoints": true
     }
   ]
 }

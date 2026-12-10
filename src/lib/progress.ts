@@ -127,10 +127,12 @@ export const levelUnlocked = (p: Progress, n: number) => {
   const start = startLevelNumber(p.profile?.level);
   // Classes 2, 13 and 17 open only with the approved oral defense of the block before them.
   const defense = requiredDefense(n);
+  if (n === 13 || n === 17) return (p.defensesPassed ?? []).includes(n - 1);
   return n === start || (n > start && (defense !== null ? (p.defensesPassed ?? []).includes(defense) : p.examsPassed.includes(n - 1)));
 };
 /** Earlier classes are available for lesson consultation, without completing their exams. */
-export const levelAccessible = (p: Progress, n: number) => n <= startLevelNumber(p.profile?.level) || levelUnlocked(p, n);
+export const levelAccessible = (p: Progress, n: number) =>
+  n === 13 || n === 17 ? levelUnlocked(p, n) : n <= startLevelNumber(p.profile?.level) || levelUnlocked(p, n);
 export const levelMastery = (p: Progress, n: number) => {
   const ws = levelWords(n);
   return ws.length ? ws.filter((w) => statusOf(p, w.id) === "green").length / ws.length : 0;

@@ -85,3 +85,5 @@ use the editor.
 - Curriculum lessons mirror the owner's curriculum document theme by theme; never add a lesson, theme or item group that the document does not list, because the owner approves content only through that document.
 - Derive displayed curriculum totals from LEVELS, so adding an approved class cannot leave stale class or topic counts.
 - Owner's official curriculum lives verbatim in `docs/nanolingo-curriculo-completo.md`; never edit it, only replace with a newer version the owner sends, since lessons are checked against it.
+
+- Level exam boundaries and data rules live in src/lib/AGENTS.md.

@@ -20,7 +20,8 @@ import {
 } from "@/lib/level-exam";
 import { getLevelExam, submitExamPart } from "@/lib/level-exam.functions";
 import { localAccountId } from "@/lib/local-account";
-import { update } from "@/lib/progress";
+import { update, useProgress } from "@/lib/progress";
+import { LEVELS } from "@/lib/content";
 import { cancelSpeech, speakSequence } from "@/lib/speech";
 
 type State = Awaited<ReturnType<typeof getLevelExam>>;
@@ -33,12 +34,17 @@ export function LevelExam({ level }: { level: ExamLevel }) {
   const label = LEVEL_EXAMS[level].label;
   const fetchState = useServerFn(getLevelExam);
   const client = useQueryClient();
+  const progress = useProgress();
+  const finalTopics = LEVELS.find((l) => l.n === level)?.topics ?? [];
+  const localFinished = finalTopics.length > 0 && finalTopics.every((t) => progress.topicsDone.includes(t.id));
   const [part, setPart] = useState<ExamPart | null>(null);
   const state = useQuery({
-    queryKey: ["level-exam", level],
+    queryKey: ["level-exam", level, localAccountId(), localFinished],
+    refetchInterval: 30_000,
     queryFn: async () => {
       // The server reads the saved progress to confirm that the class is finished.
-      await saveCurrentProgress().catch(() => undefined);
+      // A fresh device must read cloud progress before it can write anything.
+      if (localFinished) await saveCurrentProgress().catch(() => undefined);
       return fetchState({ data: { level } });
     },
   });
@@ -116,6 +122,7 @@ function Hub({ level, state, onOpen }: { level: ExamLevel; state: State; onOpen:
                 </span>
               </div>
               {failed && <p className="mt-2 text-sm font-semibold text-destructive">Reprovada: repete só esta parte.</p>}
+              {s.best === null && s.feedback && <p role="status" className="mt-2 text-sm">{s.feedback}</p>}
               {s.retryAt && <p className="mt-2 flex items-center gap-1 text-sm"><Clock className="h-4 w-4" /> Podes repetir a partir de {time(s.retryAt)}.</p>}
               {!summary.passed && s.best !== null && s.best < OVERALL_PASS && s.feedback && <p className="mt-2 text-sm">{s.feedback}</p>}
               {!summary.passed && s.best !== null && s.best < OVERALL_PASS && s.topics.length > 0 && (
@@ -175,6 +182,7 @@ function PartRunner({ level, part, state, onDone, onBack }: { level: ExamLevel; 
       setResult(value);
       onDone();
     },
+    onError: () => onDone(),
   });
   if (result)
     return (

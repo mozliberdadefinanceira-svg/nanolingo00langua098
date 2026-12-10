@@ -186,6 +186,7 @@ export type Database = {
       oral_defense_attempts: {
         Row: {
           answers: NonNullable<Json>
+          claimed_at: string | null
           correct: number
           created_at: string
           expires_at: string
@@ -201,6 +202,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           answers?: NonNullable<Json>
+          claimed_at?: string | null
           correct?: number
           created_at?: string
           expires_at?: string
@@ -215,6 +217,7 @@ export type Database = {
         }
         Update: {
           answers?: NonNullable<Json>
+          claimed_at?: string | null
           correct?: number
           created_at?: string
           expires_at?: string

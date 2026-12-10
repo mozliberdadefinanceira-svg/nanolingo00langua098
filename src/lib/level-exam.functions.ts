@@ -17,3 +17,12 @@ export const submitExamPart = createServerFn({ method: "POST" })
     z.object({ level: levelSchema, part: z.enum(EXAM_PARTS), answers: z.array(z.string().max(6000)).min(1).max(12) }).parse(input),
   )
   .handler(({ context, data }) => submitLevelExamPart(context.supabase, context.userId, data));
+
+/** Authoritative class-boundary gates, independent of synced learning progress. */
+export const getCertificationGates = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.rpc("my_defense_results");
+    if (error) throw new Error("Não foi possível verificar a defesa.");
+    return (data ?? []).filter((row) => row.passed && (row.level === 12 || row.level === 16)).map((row) => row.level);
+  });

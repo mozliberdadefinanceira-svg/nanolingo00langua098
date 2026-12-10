@@ -595,9 +595,9 @@ declare module "@lovable.dev/ai-gateway" {
     "openai/gpt-4o-mini-transcribe": Record<string, never>;
     "openai/gpt-4o-mini-tts": Record<string, never>;
     "openai/gpt-4o-transcribe": Record<string, never>;
-    "openai/gpt-5": { replacedBy: "openai/gpt-5.6-sol" };
-    "openai/gpt-5-mini": { replacedBy: "openai/gpt-5.6-terra" };
-    "openai/gpt-5-nano": { replacedBy: "openai/gpt-5.6-luna" };
+    "openai/gpt-5": { replacedBy: "openai/gpt-6-sol" };
+    "openai/gpt-5-mini": { replacedBy: "openai/gpt-6-luna" };
+    "openai/gpt-5-nano": { replacedBy: "openai/gpt-6-luna" };
     "openai/gpt-5.2": { replacedBy: "openai/gpt-5.6-sol" };
     "openai/gpt-5.4-nano": { replacedBy: "openai/gpt-6-luna" };
     "openai/gpt-5.4-pro": { replacedBy: "openai/gpt-5.5-pro" };

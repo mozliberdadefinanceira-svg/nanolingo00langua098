@@ -85,6 +85,7 @@ export function levelDefenseSession(attempt: Attempt, level: ExamLevel, admin: S
   const max = plan.filter((t) => t.scored).length * TURN_POINTS;
   let cursor = 0;
   let active = false;
+  let startedAt: string | null = null;
   let done = false;
   const answers: Array<{ index: number; scored: boolean; score: number; feedback: string; topic: string }> = [];
   const points = () => answers.filter((a) => a.scored).reduce((sum, a) => sum + a.score, 0);
@@ -97,7 +98,7 @@ export function levelDefenseSession(attempt: Attempt, level: ExamLevel, admin: S
         correct: points(),
         total: max,
         feedback,
-        ...(status === "active" ? { started_at: new Date().toISOString() } : { finished_at: new Date().toISOString() }),
+        ...(status === "active" ? { started_at: startedAt } : { finished_at: new Date().toISOString() }),
       })
       .eq("id", attempt.id)
       .in("status", ["connecting", "active"])
@@ -112,6 +113,7 @@ export function levelDefenseSession(attempt: Attempt, level: ExamLevel, admin: S
     async activate() {
       if (active || done) return;
       active = true;
+      startedAt = new Date().toISOString();
       await save("active");
     },
     async close() {

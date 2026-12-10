@@ -1,3 +1,16 @@
+## Próximas tarefas do dono — após B1/B2, nesta ordem
+- [x] Executar testes das habilidades 8–24: 27 testes novos passam; 83 ecrãs abrem sem erros; leitura, escrita/mediação/conversa com IA real, rascunho após recarga e temporizador/limite de 800 palavras do projeto verificados.
+- [x] Transcrever e comparar os 313 ficheiros Sulafat restantes, sem áudio novo: 300 correspondências ≥85%, 13 diferenças sinalizadas em docs/validation/sulafat-class-one.md.
+- [x] Atualizar os itens de habilidades 8–12 e 13–15, que já foram construídos.
+- [x] Manter os exames C1/C2 sem alterações.
+
+## Exames B1 e B2 — pedido do dono (sem publicar)
+- [x] Quatro partes com matéria das Classes 8–12 e 13–16; escuta/leitura sem IA, escrita/mediação com respostas livres e IA.
+- [x] Regras: 80% por parte, 85% geral; defesa IA por voz com 90%; duas horas de espera; três tentativas pagas por dia; fechamento da defesa aprovada.
+- [x] Certificado reutilizável com PDF, partilha WhatsApp e código público; emissão protegida depois da defesa aprovada.
+- [x] Verificar aprovação/reprovação e espera na UI, escrita/mediação com IA real nos dois níveis, bloqueios diretos 13/17, defesa simulada (89% rejeitados / 90% aprovados) e certificados/PDF/verificação pública. 107 testes focados passam; suite completa: 920 passam, 1 legado suspenso.
+- [ ] Confirmar conversa audível da defesa por voz: ticket e sessão criados, mas o ambiente de teste não ligou a mídia (Voice media did not connect); precisa de chamada no navegador do dono. Não publicar.
+
 ## Cópia fiel para este projeto (a partir do ZIP do GitHub)
 - [x] Código, páginas, testes, scripts, notas e esta lista de pendências copiados sem alterações.
 - [x] Base de dados recriada com as 10 migrações originais, idênticas; armazenamento de comprovativos e imagens de pagamento criado vazio.
@@ -23,7 +36,7 @@
 - [x] Classes 4–7 revistas contra o documento e ativadas (4: 21 aulas, 5: 20, 6: 28, 7: 39).
 - [x] Classes 8–12 escritas e ativadas só com os temas do documento (8: 15 aulas, 9: 15, 10: 18, 11: 12, 12: 14); aulas antigas das Classes 2–10 já não aparecem.
 - [x] Regra do dono: nenhuma aula fora do currículo/documentação; títulos das Classes 2–12 conferidos com o documento.
-- [ ] Faixas de habilidades do documento ainda por construir (precisam de ecrãs novos, não são aulas de voz): leitura e escrita das Classes 8–12, escuta longa da 10ª, mediação, conversa livre com correção e exame do B1.
+- [x] Faixas de habilidades 8–12 construídas: leitura/escrita, escuta longa da 10ª, mediação e conversa com correção; exame B1 de quatro partes e defesa/certificado implementados e testados (conversa audível depende do navegador do dono).
 - [x] Palavras de passagem tocáveis nas Classes 4–12 e banco com contagem: 8 testes das regras passam, incluindo união do progresso e isolamento entre contas. Aulas 4.1/6.1/9.1 verificadas com tradução/pista visual/contexto, pausa/retoma, toques repetidos e livro após recarregar; gravação real de water reproduzida sem erros. Corrigido o singular “1 encontro”; som anterior não reproduzido, causa não confirmada. Voz/microfone físicos não verificados.
 - [ ] Testar com voz real no telefone; gravações Sulafat das classes novas só quando o dono pedir.
 
@@ -299,7 +312,8 @@
 - [x] Aplicar integralmente ao Tema 1.2 todas as regras do Tema 1.1: apresentação compacta, legendas, voz Sulafat do início ao fim, prática, exercício obrigatório e provinha só com áudio.
 - [x] Concluir sem interrupção a gravação e ativação integral dos Temas 1.3–1.10 no modelo novo; não deixar nenhum tema no formato antigo nem com falas em falta. Confirmado na cópia: dez temas ativos, 512 falas Sulafat, nenhuma em falta.
 - [x] Conservar o vocabulário e as explicações próprias de cada tema; acrescentar frases combinadas sem alterar as Classes 2–10 nem outras áreas do app.
-- [ ] Validar cada transcrição Sulafat: gravações e legendas completas (329 ficheiros, durações e tempos de palavras válidos); a transcrição automática parou em 16 de 329 por limite de pedidos do serviço de IA.
+- [x] Validar transcrições Sulafat restantes: os 313 ficheiros foram transcritos e comparados (300 ≥85%; 13 sinalizados, incluindo grafias de nomes, exemplos fonéticos e notas entre parênteses não faladas). Relatório em docs/validation/sulafat-class-one.md; 329 durações/limites válidos, nenhuma gravação nova.
+- [ ] Confirmar por escuta humana as diferenças sinalizadas no relatório Sulafat (guias fonéticos, Obrigado/Obrigada, It, Rui e notas não faladas); a transcrição automática não decide se a gravação está errada.
 - [x] Testar regras, percurso completo e apresentação móvel nos dez temas: 618 testes passam; aluno simulado concluiu os dez temas (apresentação → explicação → prática → exercício → provinha) em ecrã de telemóvel com áudio real, sem falhas de áudio nem erros. Publicação e qualidade auditiva em telefone físico ficam para depois.
 
 
@@ -311,7 +325,7 @@
 ## Currículo v6 — Classes 13 a 15
 - [x] Aulas das Classes 13 (13 aulas), 14 (9) e 15 (9) escritas a partir do documento e ativadas; 770 testes passam.
 - [x] Percorrer aulas das Classes 13–15 na aplicação: 13.1–13.8 e 14.1–14.7 concluídas sem erros com aluno simulado (fala e voz do aparelho simuladas, ecrã de telemóvel); 13.9–13.13, 14.8–14.9 e as nove aulas da Classe 15 confirmadas como testadas pelo dono.
-- [ ] Faixa de habilidades das Classes 13–15 (pronúncia, escuta, leitura, escrita) — não são aulas de voz.
+- [x] Faixas de habilidades 13–15 construídas: pronúncia, escuta, leitura, escrita, mediação e conversa; regras testadas e ecrãs percorridos.
 
 ## Currículo v6 — Classes 16 a 24
 - [x] Escrever e ativar apenas as aulas dos temas do currículo v6, no formato da 1ª Classe, sem novas gravações: 81 aulas (16: 10; 17: 8; 18: 7; 19: 16; 20: 10; 21: 7; 22: 11; 23: 7; 24: 5).
@@ -319,7 +333,8 @@
 - [x] Abrir as 81 aulas na aplicação com aluno de teste; verificar 24 classes/344 temas na página inicial e apresentação da aula 24.1 em telefone sem overflow.
 - [x] Concluir uma aula por nova classe com fala simulada: 16.8, 17.2, 18.4, 19.7, 20.5, 21.3, 22.4, 23.5 e 24.3 passaram por explicação, prática, exercício e provinha até à conquista do tema, sem erros de página. Voz/microfone físicos não verificados.
 - [x] Atualizar contagem de classes e temas: 24 classes, 344 temas; contagem derivada do conteúdo ativo.
-- [ ] Exames completos B2/C1/C2, certificação, projeto entregue, escutas reais longas e atividades livres de leitura/escrita/mediação: continuam fora desta atualização das aulas guiadas.
+- [x] Exame B2 e certificado implementados nesta atualização; habilidades 16–24 e espaço do projeto final construídos, com testes e ecrãs verificados.
+- [ ] Exames C1/C2 e certificação desses níveis permanecem como estavam, por decisão do dono; entrega real do projeto e escutas completas de longa duração não foram verificadas.
 
 ## Currículo v6 — Faixas de habilidades das Classes 8 a 24
 - [x] Criar a área de habilidades por classe, sem alterar as provinhas nem desbloquear exames ou certificação.
@@ -327,4 +342,4 @@
 - [x] Escuta longa na 10ª; pronúncia, escuta, leitura e escrita nas 13ª–15ª; gravações humanas reais com fonte visível nas 16ª–24ª.
 - [x] Conversa livre com correção a partir da 8ª e mediação progressiva da 10ª à 24ª, por voz ou teclado, sem pontuação de exame; nas Classes 16–24 o texto-fonte pode ser substituído pelo aluno.
 - [x] Projeto final da 24ª: tema, fontes, relatório de 800–1.000 palavras, apresentação de 10 minutos e perguntas, sem certificação.
-- [x] Guardar textos e correções no progresso da conta com união pela edição mais recente. Verificação de tipos concluída sem erros; testes e publicação ficaram fora deste pedido.
+- [x] Guardar textos e correções no progresso da conta com união pela edição mais recente. Verificação de tipos original sem erros; nesta atualização 27 testes de habilidades passam e 83 ecrãs foram abertos com aluno simulado. Não publicado.

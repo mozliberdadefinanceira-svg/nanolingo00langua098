@@ -24,3 +24,9 @@
 - In Sulafat-ready Class 1 themes, exercise/quiz English prefers `brisk` recordings (`<lang>-brisk` keys in the scoped pack); every Portuguese prompt must be spoken, and missing/failed recordings expose only audio retry with capture disabled, never written quiz answers.
 - Class 1 English recordings are native-speed General American Sulafat takes and play at rate 1 regardless of the calm pace; the shared remembered auto-mic switch (default on) drives practice, exercise and quiz in ready themes.
 - `listen()` aborts a recogniser whose mic never opens (no audiostart in 4 s) or never ends after stop, reporting "other" so capture retries with a fresh engine instead of a dead mic.
+
+# Level exams and certificates
+
+- Level exams reuse skill texts in server-only content; browsers receive no answer key.
+- Level exam reservations, limits and certificate issuance use protected database transactions to prevent forged grades and paid replays.
+- B1/B2 defenses reuse the Live session contract with point scoring; Class 1 retains its original plan.

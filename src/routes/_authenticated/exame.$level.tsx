@@ -21,18 +21,20 @@ import { useLessonAccess } from "@/lib/lesson-access-query";
 import { Celebrate } from "@/components/Celebrate";
 export const Route = createFileRoute("/_authenticated/exame/$level")({
   head: ({ params }) => {
-    const title = `Exame em três fases · Classe ${params.level} — NanoLingo`;
+    const n = Number(params.level);
+    const advanced = isExamLevel(n);
+    const title = advanced ? `Exame do ${n === 12 ? "B1" : "B2"} — NanoLingo` : `Exame em três fases · Classe ${params.level} — NanoLingo`;
     return {
       meta: [
         { title },
         {
           name: "description",
-          content: "Montagem e fala, compreensão oral e conversa: três fases sem IA.",
+          content: advanced ? "Exame de nível com escuta, leitura, escrita e mediação, seguido de defesa oral e certificado." : "Montagem e fala, compreensão oral e conversa: três fases sem IA.",
         },
         { property: "og:title", content: title },
         {
           property: "og:description",
-          content: "Exame por voz com três fases e aprovação mínima de 85% em cada uma.",
+          content: advanced ? "80% em cada parte, 85% geral e 90% na defesa oral para conquistar o certificado NanoLingo." : "Exame por voz com três fases e aprovação mínima de 85% em cada uma.",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },

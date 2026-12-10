@@ -8,6 +8,7 @@ import { z } from "zod";
 import { defensePlan, defenseCurriculum } from "./defense-plan";
 import { roundPassed, DEFENSE_PASS } from "./certification";
 import { isExamLevel } from "./level-exam";
+import { levelDefenseSession } from "./level-defense.server";
 export type DefenseReport = {
   complete: boolean;
   correct: number;
@@ -41,7 +42,6 @@ export async function claimDefense(ticket: unknown) {
     throw new Error("Defesa indisponível ou já iniciada.");
   const attempt = data;
   if (isExamLevel(attempt.level)) {
-    const { levelDefenseSession } = await import("./level-defense.server");
     return levelDefenseSession(attempt, attempt.level, supabaseAdmin);
   }
   const plan = defensePlan();
