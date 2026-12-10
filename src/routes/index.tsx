@@ -1,3 +1,4 @@
+import { LEVEL_EXAMS, isExamLevel } from "@/lib/level-exam";
 import { assetUrl } from "@/lib/asset-url";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { signedInUserId } from "@/lib/cloud-sync";
@@ -71,7 +72,8 @@ function Home() {
   }, []);
   const current = nextLearningTopic(p);
   const startLevel = startLevelNumber(p.profile?.level);
-  const nextExam = LEVELS.find((l) => l.n >= startLevel && levelUnlocked(p, l.n) && (l.n===1?!(p.defensesPassed??[]).includes(1):!p.examsPassed.includes(l.n)))?.n;
+  const examCleared = (n: number) => n === 1 || isExamLevel(n) ? (p.defensesPassed ?? []).includes(n) : p.examsPassed.includes(n);
+  const nextExam = LEVELS.find((l) => l.n >= startLevel && levelUnlocked(p, l.n) && !examCleared(l.n))?.n;
   const pendingExercise = LEVELS.filter(l=>l.n===1&&levelUnlocked(p,l.n)).flatMap(l=>(["meio","final"] as Checkpoint[]).map(part=>({n:l.n,part}))).find(x=>checkpointUnlocked(p,x.n,x.part)&&!checkpointDone(p,x.n,x.part));
   const pendingDefense = nextExam === 1 && examDone(p,1) && !(p.defensesPassed??[]).includes(1);
   const activeLevel = current ? LEVELS.find((l) => l.topics.some((t) => t.id === current.id))?.n : nextExam;
@@ -219,8 +221,8 @@ function Home() {
                   return tile;
                 })}
                 {levelUnlocked(p, l.n) || access?.isAdmin ? (
-                  <Link to="/exame/$level" params={{ level: String(l.n) }} className={`flex items-center gap-3 rounded-2xl border-2 border-dashed p-4 font-bold ${p.examsPassed.includes(l.n) ? "border-success text-success" : "border-primary text-primary"}`}>
-                    <Trophy className="h-5 w-5" /> {p.examsPassed.includes(l.n) ? "Exame aprovado ✓" : `Exame da ${gradeName(l.n, p.locale)} · ${l.n===1?"3 fases":"12 perguntas"}`}
+                  <Link to="/exame/$level" params={{ level: String(l.n) }} className={`flex items-center gap-3 rounded-2xl border-2 border-dashed p-4 font-bold ${examCleared(l.n) ? "border-success text-success" : "border-primary text-primary"}`}>
+                    <Trophy className="h-5 w-5" /> {examCleared(l.n) ? (isExamLevel(l.n) ? `Certificado ${LEVEL_EXAMS[l.n].label} ✓` : "Exame aprovado ✓") : isExamLevel(l.n) ? `Exame do ${LEVEL_EXAMS[l.n].label} · 4 partes e defesa` : `Exame da ${gradeName(l.n, p.locale)} · ${l.n===1?"3 fases":"12 perguntas"}`}
                   </Link>
                 ) : (
                   <div className="flex items-center gap-3 p-3 text-sm font-semibold text-muted-foreground"><Trophy className="h-5 w-5" /> Exame de desbloqueio no fim da {gradeName(l.n, p.locale)}</div>

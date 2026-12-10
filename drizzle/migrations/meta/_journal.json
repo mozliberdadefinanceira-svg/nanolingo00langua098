@@ -71,6 +71,13 @@
       "when": 1796921147321,
       "tag": "0009_defense_retry_two_hours",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796931268535,
+      "tag": "0010_level_exams_b1_b2_certificates",
+      "breakpoints": true
     }
   ]
 }

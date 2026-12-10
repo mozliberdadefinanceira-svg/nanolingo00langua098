@@ -1,4 +1,6 @@
 import { LegacyExam } from "@/components/LegacyExam";
+import { LevelExam } from "@/components/LevelExam";
+import { isExamLevel } from "@/lib/level-exam";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Shell } from "@/components/Shell";
@@ -140,5 +142,7 @@ function Exam() {
 
 function ExamEntry() {
   const { level } = Route.useParams();
-  return Number(level) === 1 ? <Exam /> : <LegacyExam level={level} />;
+  const n = Number(level);
+  if (isExamLevel(n)) return <LevelExam level={n} />;
+  return n === 1 ? <Exam /> : <LegacyExam level={level} />;
 }

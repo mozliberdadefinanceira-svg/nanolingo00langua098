@@ -570,12 +570,15 @@ export function bindLiveConnection(
     if (closing || browser.readyState !== 1) return;
     clearTimeout(startTimer);
     config.defense = await claimDefense(ticket);
+    // Level defenses (B1, B2) bring their own examiner role and opening line.
+    const custom = "instructions" in config.defense ? config.defense : undefined;
+    if (custom) config.openingInstructions = custom.opening;
     const accepted = await connectLive(
       {
         type: "session.start",
         session: {
           model: config.liveModel,
-          instructions: conversationInstructions,
+          instructions: custom?.instructions ?? conversationInstructions,
           audio: { output: { voice: "marin" } },
           delegation: { type: "client" },
         },

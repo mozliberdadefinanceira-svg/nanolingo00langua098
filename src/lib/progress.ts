@@ -1,3 +1,4 @@
+import { requiredDefense } from "./level-exam";
 import { useSyncExternalStore } from "react";
 import { type Locale, type Word, LEVELS, levelWords, ALL_WORDS } from "./content";
 import { roundPassed, type RoundResult } from "./certification";
@@ -124,7 +125,9 @@ export function learnedSentences(p: Progress) {
 /** The chosen class opens immediately; later classes still require the previous exam. */
 export const levelUnlocked = (p: Progress, n: number) => {
   const start = startLevelNumber(p.profile?.level);
-  return n === start || (n > start && (n === 2 ? (p.defensesPassed ?? []).includes(1) : p.examsPassed.includes(n - 1)));
+  // Classes 2, 13 and 17 open only with the approved oral defense of the block before them.
+  const defense = requiredDefense(n);
+  return n === start || (n > start && (defense !== null ? (p.defensesPassed ?? []).includes(defense) : p.examsPassed.includes(n - 1)));
 };
 /** Earlier classes are available for lesson consultation, without completing their exams. */
 export const levelAccessible = (p: Progress, n: number) => n <= startLevelNumber(p.profile?.level) || levelUnlocked(p, n);

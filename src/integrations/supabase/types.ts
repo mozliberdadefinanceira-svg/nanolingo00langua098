@@ -76,6 +76,37 @@ export type Database = {
         }
         Relationships: []
       }
+      certificates: {
+        Row: {
+          code: string
+          id: string
+          issued_at: string
+          level: number
+          scores: NonNullable<Json>
+          student_name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          id?: string
+          issued_at?: string
+          level: number
+          scores: NonNullable<Json>
+          student_name: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          id?: string
+          issued_at?: string
+          level?: number
+          scores?: NonNullable<Json>
+          student_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       launch_offers: {
         Row: {
           advanced_price: number
@@ -111,6 +142,46 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      level_exam_attempts: {
+        Row: {
+          created_at: string
+          feedback: string
+          finished_at: string | null
+          id: string
+          level: number
+          part: string
+          score: number
+          status: string
+          topics: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          feedback?: string
+          finished_at?: string | null
+          id?: string
+          level: number
+          part: string
+          score?: number
+          status?: string
+          topics?: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feedback?: string
+          finished_at?: string | null
+          id?: string
+          level?: number
+          part?: string
+          score?: number
+          status?: string
+          topics?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
       }
       oral_defense_attempts: {
         Row: {
@@ -558,6 +629,10 @@ export type Database = {
       admin_partner_finance: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_partner_network: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_students: { Args: Record<PropertyKey, never>; Returns: Json }
+      begin_level_exam_part: {
+        Args: { _level: number; _part: string; _user: string }
+        Returns: string
+      }
       campaign_report: {
         Args: { _admin?: boolean; _day?: string }
         Returns: Json
@@ -569,6 +644,17 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      level_exam_passed: {
+        Args: { _level: number; _user: string }
+        Returns: boolean
+      }
+      level_exam_scores: {
+        Args: { _level: number; _user: string }
+        Returns: {
+          part: string
+          score: number
+        }[]
       }
       money: { Args: { t: string }; Returns: number }
       my_defense_results: {
@@ -646,6 +732,16 @@ export type Database = {
         Returns: undefined
       }
       student_payment_info: { Args: Record<PropertyKey, never>; Returns: Json }
+      verify_certificate: {
+        Args: { _code: string }
+        Returns: {
+          code: string
+          issued_at: string
+          level: number
+          scores: Json
+          student_name: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"

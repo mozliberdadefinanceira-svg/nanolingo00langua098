@@ -12,6 +12,7 @@ import { defenseResults, prepareDefense } from "@/lib/defense.functions";
 import { examDone, useProgress, update } from "@/lib/progress";
 import { saveCurrentProgress } from "@/lib/cloud-sync";
 import { z } from "zod";
+import { LEVEL_EXAMS, isExamLevel } from "@/lib/level-exam";
 const resultsQuery = queryOptions({
   queryKey: ["defense-results"],
   queryFn: () => defenseResults(),
@@ -27,9 +28,9 @@ export const Route = createFileRoute("/_authenticated/defesa/$level")({
   loader: ({ context }) => context.queryClient.ensureQueryData(resultsQuery),
   head: ({ params }) => ({
     meta: [
-      { title: `Defesa oral · Classe ${params.level} — NanoLingo` },
-      { name: "description", content: "Defende por voz o que aprendeste na Classe 1." },
-      { property: "og:title", content: `Defesa oral da Classe ${params.level} — NanoLingo` },
+      { title: `Defesa oral · ${defenseName(params.level)} — NanoLingo` },
+      { name: "description", content: `Defende por voz o que aprendeste: ${defenseName(params.level)}.` },
+      { property: "og:title", content: `Defesa oral · ${defenseName(params.level)} — NanoLingo` },
       {
         property: "og:description",
         content: "Conversa com a professora, tradução e interpretação por voz.",
@@ -46,6 +47,10 @@ export const Route = createFileRoute("/_authenticated/defesa/$level")({
     </Shell>
   ),
 });
+function defenseName(level: string) {
+  const n = Number(level);
+  return isExamLevel(n) ? `nível ${LEVEL_EXAMS[n].label}` : `Classe ${level}`;
+}
 function Defense() {
   const n = Number(Route.useParams().level),
     p = useProgress(),
@@ -66,7 +71,8 @@ function Defense() {
       awarded.current = true;
       update((q) => ({
         ...q,
-        defensesPassed: [...new Set([...(q.defensesPassed ?? []), 1])],
+        defensesPassed: [...new Set([...(q.defensesPassed ?? []), n])],
+        ...(isExamLevel(n) ? { examsPassed: [...new Set([...q.examsPassed, n])] } : {}),
         xp: q.xp + 100,
       }));
       void router.invalidate();
@@ -82,7 +88,7 @@ function Defense() {
     setError("");
     try {
       await saveCurrentProgress();
-      const ready = await prepare();
+      const ready = await prepare({ data: { level: n === 12 || n === 16 ? n : 1 } });
       setTicket(ready.ticket);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Não foi possível preparar a defesa.");
@@ -90,10 +96,11 @@ function Defense() {
       setBusy(false);
     }
   }
-  if (n !== 1)
+  const exam = isExamLevel(n) ? LEVEL_EXAMS[n] : null;
+  if (n !== 1 && !exam)
     return (
       <Shell>
-        <p>Esta defesa está disponível somente na Classe 1.</p>
+        <p>Esta defesa está disponível na Classe 1 e nos exames de nível B1 e B2.</p>
         <Link to="/">Voltar</Link>
       </Shell>
     );
@@ -109,7 +116,11 @@ function Defense() {
                 { label: "nota", value: `${Math.round((report.correct / report.total) * 100)}%` },
               ]}
             >
-              <Link to="/">Próxima classe →</Link>
+              {exam ? (
+                <Link to="/exame/$level" params={{ level: String(n) }}>Ver o certificado {exam.label} →</Link>
+              ) : (
+                <Link to="/">Próxima classe →</Link>
+              )}
             </Celebrate>
           ) : (
             <>
@@ -121,7 +132,7 @@ function Defense() {
                 Revê os temas em que tiveste dificuldades e refaz os exercícios. Podes tentar só a
                 defesa daqui a duas horas; o exame continua aprovado.
               </p>
-              <Link to="/">Voltar à trilha</Link>
+              {exam ? <Link to="/exame/$level" params={{ level: String(n) }}>Voltar ao exame</Link> : <Link to="/">Voltar à trilha</Link>}
             </>
           )}
         </div>
@@ -156,9 +167,9 @@ function Defense() {
           {previous?.passed ? (
             <>
               <p>Defesa já aprovada.</p>
-              <Link to="/">Voltar à trilha</Link>
+              {exam ? <Link to="/exame/$level" params={{ level: String(n) }}>Ver o certificado {exam.label} →</Link> : <Link to="/">Voltar à trilha</Link>}
             </>
-          ) : !examDone(p, 1) ? (
+          ) : !exam && !examDone(p, 1) ? (
             <p>Aprova as três fases do exame primeiro.</p>
           ) : waiting ? (
             <p>
@@ -168,6 +179,7 @@ function Defense() {
           ) : (
             <>
               <p>Precisas de 90%. Ao começar, não há pausa, repetição nem salto.</p>
+              {exam && <p className="text-sm text-muted-foreground">A conversa é toda em inglês, sobre a matéria do {exam.label}. Tens três defesas por dia.</p>}
               <Button
                 size="lg"
                 disabled={busy}
