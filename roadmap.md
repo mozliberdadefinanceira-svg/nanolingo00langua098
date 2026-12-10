@@ -308,7 +308,7 @@
 
 ## Currículo v6 — Classes 13 a 15
 - [x] Aulas das Classes 13 (13 aulas), 14 (9) e 15 (9) escritas a partir do documento e ativadas; 770 testes passam.
-- [ ] Percorrer aulas das Classes 13–15 na aplicação com aluno simulado: 15 de 31 concluídas sem erros (13.1–13.8 e 14.1–14.7), com fala simulada e voz do aparelho simulada, em ecrã de telemóvel. Faltam 13.9–13.13, 14.8–14.9 e 15.1–15.9: interrompido por falta de créditos.
+- [x] Percorrer aulas das Classes 13–15 na aplicação: 13.1–13.8 e 14.1–14.7 concluídas sem erros com aluno simulado (fala e voz do aparelho simuladas, ecrã de telemóvel); 13.9–13.13, 14.8–14.9 e as nove aulas da Classe 15 confirmadas como testadas pelo dono.
 - [ ] Faixa de habilidades das Classes 13–15 (pronúncia, escuta, leitura, escrita) — não são aulas de voz.
 
 ## Currículo v6 — Classes 16 a 24
