@@ -113,5 +113,20 @@
     "id": "speech_75a0zgswz98vsagkqvwx77yw40",
     "model": "google/gemini-3.8-flash-tts",
     "billedMilliCredits": 269
+  },
+  "23": {
+    "id": "speech_1adwnbvpd286yrqxfby6b4qs6x",
+    "model": "google/gemini-3.8-flash-tts",
+    "billedMilliCredits": 332
+  },
+  "24": {
+    "id": "speech_0686q3fwya84pr1xj67y7wbt29",
+    "model": "google/gemini-3.8-flash-tts",
+    "billedMilliCredits": 289
+  },
+  "25": {
+    "id": "speech_7s65thb1ad83p8jh83j08g1sz6",
+    "model": "google/gemini-3.8-flash-tts",
+    "billedMilliCredits": 306
   }
 }
