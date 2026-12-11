@@ -1,10 +1,10 @@
 ## Voz Sulafat — Classes 2 a 7 (pedido atual)
-  - Retoma pedida pelo dono em 11/12/2026: gravar os 17 lotes restantes (20–30 e 32–37), sem repetir os anteriores; gravação retomada com o saldo disponível; 20–25 guardados, 26–28 em gravação.
+  - Retoma de 11/12/2026: nove lotes novos (20–28) guardados, 52,3 minutos e 2,849 créditos de geração; todos reproduzidos online e por Blob offline. O serviço recusou o lote 29 por falta de créditos; nenhuma tarefa ficou a correr.
 - [ ] Gerar apenas as gravações Sulafat das Classes 2–7, reutilizando falas já gravadas da 1ª Classe; não alterar as Classes 8–24.
-  - Custo de aproximadamente 14 créditos autorizado; 20/37 lotes gerados e guardados (01–19 e 31), 100,8 minutos, todos reproduzidos no navegador. Geração interrompida por saldo esgotado; faltam 20–30 e 32–37. Levantamento de 148 aulas/3.447 falas e retoma em `docs/validation/sulafat-classes-two-seven.md`; não voltar a gerar lotes existentes.
+  - Custo de aproximadamente 14 créditos autorizado; 29/37 lotes gerados e guardados (01–28 e 31), aproximadamente 153,1 minutos, todos reproduzidos no navegador. Geração interrompida por saldo esgotado; faltam 29–30 e 32–37 (oito lotes). Levantamento de 148 aulas/3.447 falas e retoma em `docs/validation/sulafat-classes-two-seven.md`; não voltar a gerar lotes existentes.
 - [ ] Integrar os áudios no ensino, prática, exercícios, provinha e palavras de passagem; conservar o currículo e a 1ª Classe.
 - [ ] Verificar cobertura, reprodução e conservação offline antes de marcar o pacote como concluído.
-  - [x] Vinte ficheiros reproduzidos online e por Blob local sem internet; três testes do levantamento passam. Isto verifica os ficheiros, não as aulas ainda sem integração.
+  - [x] Vinte e nove ficheiros reproduzidos online e por Blob local sem internet; três testes do levantamento passam. Isto verifica os ficheiros, não as aulas ainda sem integração.
   - [ ] Rever 113 diferenças sinalizadas em 17 lotes medidos e medir os lotes 17–19 já gravados; detalhes e medições guardados em `docs/validation/sulafat-classes-two-seven-review.json`. Não são 113 erros confirmados da gravação.
 
 ## Próximas tarefas do dono — após B1/B2, nesta ordem

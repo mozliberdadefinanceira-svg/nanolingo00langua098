@@ -128,5 +128,20 @@
     "id": "speech_7s65thb1ad83p8jh83j08g1sz6",
     "model": "google/gemini-3.8-flash-tts",
     "billedMilliCredits": 306
+  },
+  "26": {
+    "id": "speech_4tabcjvsxv884vybt6szp6zyaa",
+    "model": "google/gemini-3.8-flash-tts",
+    "billedMilliCredits": 365
+  },
+  "27": {
+    "id": "speech_3twrerbnec9p7v0z4cwsypq4a7",
+    "model": "google/gemini-3.8-flash-tts",
+    "billedMilliCredits": 367
+  },
+  "28": {
+    "id": "speech_59z92ahjbv9ccrbcc9khf1r2g0",
+    "model": "google/gemini-3.8-flash-tts",
+    "billedMilliCredits": 333
   }
 }
