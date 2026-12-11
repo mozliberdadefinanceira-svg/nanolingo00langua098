@@ -1,5 +1,5 @@
 ## Voz Sulafat — Classes 2 a 7 (pedido atual)
-  - Retoma pedida pelo dono em 11/12/2026: gravar os 17 lotes restantes (20–30 e 32–37), sem repetir os anteriores; gravação retomada com o saldo disponível.
+  - Retoma pedida pelo dono em 11/12/2026: gravar os 17 lotes restantes (20–30 e 32–37), sem repetir os anteriores; gravação retomada com o saldo disponível; 20–22 guardados, 23–25 em gravação.
 - [ ] Gerar apenas as gravações Sulafat das Classes 2–7, reutilizando falas já gravadas da 1ª Classe; não alterar as Classes 8–24.
   - Custo de aproximadamente 14 créditos autorizado; 20/37 lotes gerados e guardados (01–19 e 31), 100,8 minutos, todos reproduzidos no navegador. Geração interrompida por saldo esgotado; faltam 20–30 e 32–37. Levantamento de 148 aulas/3.447 falas e retoma em `docs/validation/sulafat-classes-two-seven.md`; não voltar a gerar lotes existentes.
 - [ ] Integrar os áudios no ensino, prática, exercícios, provinha e palavras de passagem; conservar o currículo e a 1ª Classe.
