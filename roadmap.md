@@ -1,11 +1,16 @@
 ## Voz Sulafat — Classes 2 a 7 (pedido atual)
   - Retoma de 11/12/2026: nove lotes novos (20–28) guardados, 52,3 minutos e 2,849 créditos de geração; todos reproduzidos online e por Blob offline. O serviço recusou o lote 29 por falta de créditos; nenhuma tarefa ficou a correr.
-- [ ] Gerar apenas as gravações Sulafat das Classes 2–7, reutilizando falas já gravadas da 1ª Classe; não alterar as Classes 8–24.
-  - Custo de aproximadamente 14 créditos autorizado; 29/37 lotes gerados e guardados (01–28 e 31), aproximadamente 153,1 minutos, todos reproduzidos no navegador. Geração interrompida por saldo esgotado; faltam 29–30 e 32–37 (oito lotes). Levantamento de 148 aulas/3.447 falas e retoma em `docs/validation/sulafat-classes-two-seven.md`; não voltar a gerar lotes existentes.
+- [x] Gerar apenas as gravações Sulafat das Classes 2–7, reutilizando falas já gravadas da 1ª Classe; não alterar as Classes 8–24.
+  - 37/37 lotes gerados e guardados no CDN deste projeto, aproximadamente 193 minutos e 10,523 créditos de geração (5,493 + 2,849 + 2,181). Os oito últimos (29, 30, 32–37; 39,9 minutos) foram gravados em 11/12/2026 a partir do plano aprovado, sem repetir lotes; os oito ficheiros respondem com áudio no servidor de pré-visualização. Falta medir estes oito lotes e os 17–19.
 - [ ] Integrar os áudios no ensino, prática, exercícios, provinha e palavras de passagem; conservar o currículo e a 1ª Classe.
 - [ ] Verificar cobertura, reprodução e conservação offline antes de marcar o pacote como concluído.
   - [x] Vinte e nove ficheiros reproduzidos online e por Blob local sem internet; três testes do levantamento passam. Isto verifica os ficheiros, não as aulas ainda sem integração.
   - [ ] Rever 113 diferenças sinalizadas em 17 lotes medidos e medir os lotes 17–19 já gravados; detalhes e medições guardados em `docs/validation/sulafat-classes-two-seven-review.json`. Não são 113 erros confirmados da gravação.
+
+## Voz Sulafat — Classes 8 a 16 e escuta dos exames B1/B2 (pedido de 11/12/2026)
+- [ ] Gravar em Sulafat as falas das Classes 8–16 e as 36 linhas de escuta dos exames B1/B2 que hoje usam a voz do navegador.
+  - Levantamento feito sem custo: 115 aulas, 2.773 falas novas (as já gravadas nas Classes 1–7 foram excluídas), 41 lotes, cerca de 168 minutos, estimativa de 12 créditos. Plano em `docs/validation/sulafat-classes-eight-sixteen-plan.json`. À espera da autorização do dono para o custo; nenhum lote gravado.
+- [ ] Integrar estas gravações nas aulas 8–16 e na escuta dos exames, depois de medidas e revistas.
 
 ## Próximas tarefas do dono — após B1/B2, nesta ordem
 - [x] Executar testes das habilidades 8–24: 27 testes novos passam; 83 ecrãs abrem sem erros; leitura, escrita/mediação/conversa com IA real, rascunho após recarga e temporizador/limite de 800 palavras do projeto verificados.

@@ -16,6 +16,12 @@ O dono autorizou a geração e validação do pacote, estimado em aproximadament
 - Os trabalhos concluídos registam 8,342 créditos de geração de áudio (5,493 anteriores + 2,849 nesta retoma). O saldo consultado no início da retoma era 4,60 créditos; a estimativa dos 17 lotes, baseada no custo por palavra dos lotes anteriores, era 4,48 créditos. O serviço interrompeu a retoma por falta de créditos. Estes valores não atribuem o restante consumo do workspace à geração de áudio.
 - Resultados desta retoma: `sulafat-classes-two-seven-resume-playback.json`; nove durações válidas e reprodução online/offline verificadas. A revisão das falas, os limites e a integração nas aulas continuam pendentes; não confundir reprodução do ficheiro com cobertura da aula.
 
+## Geração concluída (11/12/2026)
+
+Os oito lotes em falta (29, 30, 32–37) foram gravados a partir do plano aprovado, que foi regenerado e conferido como idêntico ao guardado. Somam 39,9 minutos e 2,181 créditos; os 37 lotes totalizam cerca de 193 minutos e 10,523 créditos de geração. Os oito ficheiros novos respondem com `audio/mpeg` no servidor de pré-visualização; ainda não foram medidos nem reproduzidos no navegador offline. Este parágrafo substitui as indicações de lotes em falta acima. Continuam pendentes: medição dos lotes 17–19, 29, 30 e 32–37, revisão das diferenças, empacotamento e integração nas aulas.
+
+O levantamento aceita agora `SULAFAT_FROM`, `SULAFAT_TO`, `SULAFAT_PREFIX`, `SULAFAT_EXCLUDE` e `SULAFAT_EXAMS` para outras faixas; sem variáveis produz exatamente o plano das Classes 2–7. O plano das Classes 8–16 e da escuta dos exames está em `sulafat-classes-eight-sixteen-plan.json` (2.773 falas novas, 41 lotes) e aguarda autorização de custo.
+
 ## Retoma sem gravações duplicadas
 
 1. Executar `bun scripts/export-classes-two-seven-sulafat-plan.ts` e `python3 scripts/prepare-classes-two-seven-audio.py`.
