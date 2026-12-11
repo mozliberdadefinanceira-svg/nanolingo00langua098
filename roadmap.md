@@ -11,6 +11,10 @@
 - [ ] Gravar em Sulafat as falas das Classes 8–16 e as 36 linhas de escuta dos exames B1/B2 que hoje usam a voz do navegador.
   - Levantamento feito sem custo: 115 aulas, 2.773 falas novas (as já gravadas nas Classes 1–7 foram excluídas), 41 lotes, cerca de 168 minutos, estimativa de 12 créditos. Plano em `docs/validation/sulafat-classes-eight-sixteen-plan.json`. À espera da autorização do dono para o custo; nenhum lote gravado.
 - [ ] Integrar estas gravações nas aulas 8–16 e na escuta dos exames, depois de medidas e revistas.
+- [x] Verificar o ritmo do inglês nas gravações (pedido do dono, 11/12/2026): inglês americano nativo, nunca lento.
+  - Medição automática (sílabas por segundo de fala, sem escuta humana): 1ª Classe aprovada 4,9; lotes ingleses 2–7: 31–33 e 37 ≈ 4,4–4,6; 34–36 ≈ 4,0–4,2; inglês dentro das explicações ≈ 4,7. Nenhum lote foi gravado em modo lento; não existem gravações lentas separadas.
+  - Lotes ingleses 8–16 e exames (31–41) gravados com instrução explícita de ritmo conversacional americano; medir ao terminar.
+  - [ ] Na integração das Classes 2–16, alargar a regra que hoje só protege a 1ª Classe: o inglês gravado nunca é abrandado pelo ritmo "calmo"; só os botões de ouvir devagar abrandam.
 
 ## Próximas tarefas do dono — após B1/B2, nesta ordem
 - [x] Executar testes das habilidades 8–24: 27 testes novos passam; 83 ecrãs abrem sem erros; leitura, escrita/mediação/conversa com IA real, rascunho após recarga e temporizador/limite de 800 palavras do projeto verificados.
