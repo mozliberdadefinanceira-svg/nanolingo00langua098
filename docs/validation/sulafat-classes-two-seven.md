@@ -34,3 +34,10 @@ O levantamento aceita agora `SULAFAT_FROM`, `SULAFAT_TO`, `SULAFAT_PREFIX`, `SUL
 8. Integrar os catálogos por classe com carregamento separado e cache dos 37 MP3; conservar o âmbito da Sulafat, a 1ª Classe e a voz anterior fora das Classes 2–7. Testar cobertura, prática/provinha sem voz genérica e reprodução offline antes de concluir o roadmap.
 
 As medições e o plano aprovados ficam junto deste relatório para permitir retoma depois de `/tmp` ser apagado. Nenhum ficheiro de áudio de aluno, senha ou sessão faz parte deste material.
+## Classes 8–16 e escuta dos exames B1/B2 (11/12/2026)
+
+- Plano: `sulafat-classes-eight-sixteen-plan.json`; lotes: `sulafat-classes-eight-sixteen-batches.json` (41 lotes; 01–30 português, 31–41 inglês, incluindo a escuta dos exames).
+- Gravados e guardados: 01–22 (`src/assets/audio/sulafat-classes-8-16-NN.mp3.asset.json`), 98,6 minutos, 5,376 créditos. Trabalhos em `sulafat-classes-eight-sixteen-jobs.json`.
+- Em falta por saldo esgotado: 23–30 e 31–41. Retoma: recriar os `NN.txt` a partir do ficheiro de lotes (linhas separadas por `<short pause>`), gravar só os em falta, três de cada vez, sem `maxOutputTokens`.
+- Lotes ingleses (31–41): instrução "native General American pronunciation at natural conversational speed, never slowed down or over-enunciated".
+- Ritmo medido nas Classes 2–7 (sílabas por segundo de fala, `silencedetect`): 1ª Classe 4,87; lotes 31–33 e 37 ≈ 4,4–4,6; 34–36 ≈ 4,0–4,2; inglês dentro das explicações 4,72.
